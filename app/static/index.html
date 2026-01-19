@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Cripto IR</title>
+</head>
+<body>
+<h1>Cripto IR</h1>
+
+<form id="form">
+  <input placeholder="Ativo" id="ativo" required />
+  <input placeholder="Quantidade" id="qtd" type="number" step="any" required />
+  <input placeholder="Preço" id="preco" type="number" step="any" required />
+  <select id="tipo">
+    <option value="COMPRA">Compra</option>
+    <option value="VENDA">Venda</option>
+  </select>
+  <input type="date" id="data" required />
+  <button>Salvar</button>
+</form>
+
+<pre id="out"></pre>
+
+<script>
+document.getElementById("form").onsubmit = async (e) => {
+  e.preventDefault()
+  await fetch("/operacao", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      ativo: ativo.value,
+      quantidade: Number(qtd.value),
+      preco: Number(preco.value),
+      tipo: tipo.value,
+      data: data.value
+    })
+  })
+  carregar()
+}
+
+async function carregar() {
+  const r = await fetch("/operacoes")
+  out.textContent = JSON.stringify(await r.json(), null, 2)
+}
+carregar()
+
+<button onclick="fetch('/resultado').then(r=>r.json()).then(d=>out.textContent=JSON.stringify(d,null,2))">
+Ver Resultado
+</button>
+
+<button onclick="fetch('/export/csv')">Exportar CSV</button>
+<button onclick="fetch('/export/pdf')">Exportar PDF</button>
+
+</script>
+</body>
+</html>

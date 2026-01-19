@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+
+  <Product
+    Id="*"
+    Name="Cripto IR"
+    Language="1046"
+    Version="1.0.0"
+    Manufacturer="Neto"
+    UpgradeCode="{8F6A7C6E-0F6B-4F5C-9E2B-9F0C9E9A1111}">
+
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perMachine" Platform="x64"/>
+
+    <MajorUpgrade
+      AllowDowngrades="no"
+      DowngradeErrorMessage="Uma versao mais recente ja esta instalada."/>
+
+    <MediaTemplate/>
+
+    <Icon Id="AppIcon" SourceFile="icon.ico"/>
+    <Property Id="ARPPRODUCTICON" Value="AppIcon"/>
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFiles64Folder">
+        <Directory Id="INSTALLFOLDER" Name="CriptoIR"/>
+      </Directory>
+
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="ProgramMenuDir" Name="Cripto IR"/>
+      </Directory>
+    </Directory>
+
+<!-- COMPONENTE DO EXECUTAVEL -->
+<DirectoryRef Id="INSTALLFOLDER">
+  <Component Id="AppExeComponent" Guid="*" Win64="yes">
+    <File Id="CriptoExe"
+          Source="app\dist\cripto_ir.exe"
+          KeyPath="yes"/>
+  </Component>
+</DirectoryRef>
+
+<!-- COMPONENTE DO ATALHO (PER-USER) -->
+<DirectoryRef Id="ProgramMenuDir">
+  <Component Id="StartMenuShortcutComponent" Guid="*">
+    <Shortcut
+      Id="StartMenuShortcut"
+      Name="Cripto IR"
+      Target="[INSTALLFOLDER]cripto_ir.exe"
+      Icon="AppIcon"
+      WorkingDirectory="INSTALLFOLDER"/>
+
+    <RemoveFolder Id="RemoveProgramMenuDir"
+                  On="uninstall"/>
+
+    <!-- REGISTRY KEY OBRIGATORIO PARA KEY PATH -->
+    <RegistryValue
+      Root="HKCU"
+      Key="Software\CriptoIR"
+      Name="Installed"
+      Type="integer"
+      Value="1"
+      KeyPath="yes"/>
+  </Component>
+</DirectoryRef>
+    
+    <Feature Id="MainFeature" Title="Cripto IR" Level="1">
+  <ComponentRef Id="AppExeComponent"/>
+  <ComponentRef Id="StartMenuShortcutComponent"/>
+</Feature>
+
+  </Product>
+</Wix>
