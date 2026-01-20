@@ -4,3 +4,4 @@ build/
 dist/
 *.wixobj
 *.wixpdb
+*.msi
